@@ -112,6 +112,16 @@
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 25px;
         }
+
+        /* When the last row holds a single card in the two column layout,
+           center it instead of leaving it stuck to the left */
+        @media (min-width: 765px) {
+            .projects-grid > .project-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc(50% - 12.5px);
+            }
+        }
         
         /* Project Card with Hover Animations */
         .project-card {
