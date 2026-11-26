@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Guntur • Portfolio</title>
+    <meta name="description" content="Portfolio of Muhammad Guntur, Android kernel developer working on custom kernels, KernelSU forks, and automated build pipelines.">
+    <meta name="author" content="Muhammad Guntur">
+    <meta name="theme-color" content="#0d1117">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Guntur • Android Kernel Developer">
+    <meta property="og:description" content="Custom kernels, KernelSU forks, and automated build pipelines for Android devices.">
+    <meta property="og:image" content="https://github.com/re-noroi.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Muhammad Guntur • Android Kernel Developer">
+    <meta name="twitter:description" content="Custom kernels, KernelSU forks, and automated build pipelines for Android devices.">
+    <meta name="twitter:image" content="https://github.com/re-noroi.png">
     <link rel="icon" type="image/png" href="https://github.com/re-noroi.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0d1117;
@@ -13,34 +27,34 @@
             --accent-glow: rgba(88, 166, 255, 0.4);
             --card-bg: #161b22;
             --border-color: #30363d;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.5rem;
             margin: 0;
             padding: 0;
-            /* Top gradient accent line for flare */
-            border-top: 4px solid;
-            border-image: linear-gradient(to right, #58a6ff, #1f6feb) 1;
+            border-top: 4px solid var(--accent-color);
         }
         
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 48px 24px;
         }
         
         /* Profile Header Flexbox */
         .profile-header {
             display: flex;
             align-items: center;
-            gap: 30px;
-            margin-bottom: 50px;
+            gap: 32px;
+            margin-bottom: 48px;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 30px;
+            padding-bottom: 32px;
         }
         
         .profile-img {
@@ -49,7 +63,7 @@
             border-radius: 50%;
             border: 3px solid var(--border-color);
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
         }
         
         .profile-img:hover {
@@ -58,26 +72,44 @@
         }
         
         .header-text h1 {
+            background: linear-gradient(to right, #ffffff, #9b9b9b);
+            -webkit-background-clip: text;
+            background-clip: text;
             color: #ffffff;
-            margin: 0 0 5px 0;
-            font-size: 2.8em;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 4px 0;
+            max-width: 680px;
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 600;
             letter-spacing: -0.5px;
+            text-wrap: balance;
         }
         
         .tagline {
-            font-size: 1.2em;
+            max-width: 680px;
+            font-size: 1.125rem;
+            line-height: 1.75rem;
             color: #8b949e;
-            margin: 0 0 15px 0;
+            margin: 0 0 16px 0;
+            text-wrap: pretty;
+        }
+
+        .positioning {
+            max-width: 680px;
+            color: var(--text-color);
+            margin: 0 0 24px;
+            text-wrap: pretty;
         }
         
         .social-links {
             display: flex;
-            gap: 20px;
+            gap: 16px;
         }
         
         .social-links a {
             color: var(--accent-color);
-            transition: color 0.2s, transform 0.2s;
+            transition: color 0.3s var(--ease), transform 0.3s var(--ease);
             display: flex;
             align-items: center;
         }
@@ -87,39 +119,46 @@
             transform: scale(1.15); /* Makes the icon pop up slightly when hovered */
         }
         
+        .social-links a:active {
+            transform: scale(1.02);
+        }
+        
         .social-links a svg {
             fill: currentColor;
-            width: 26px; /* Slightly larger since there is no text */
-            height: 26px;
+            width: 24px;
+            height: 24px;
         }
         
         section {
-            margin-bottom: 50px;
+            margin-bottom: 48px;
         }
         
         h2 {
             color: #ffffff;
-            font-size: 1.8em;
-            margin-bottom: 25px;
+            font-size: 1.5rem;
+            line-height: 2rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 4px;
             display: inline-block;
             border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 5px;
+            text-wrap: balance;
         }
         
         /* Grid for projects */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
+            gap: 24px;
         }
 
         /* When the last row holds a single card in the two column layout,
            center it instead of leaving it stuck to the left */
-        @media (min-width: 765px) {
+        @media (min-width: 772px) {
             .projects-grid > .project-card:last-child:nth-child(odd) {
                 grid-column: 1 / -1;
                 justify-self: center;
-                width: calc(50% - 12.5px);
+                width: calc(50% - 12px);
             }
         }
         
@@ -127,22 +166,25 @@
         .project-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 25px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s var(--ease);
             display: flex;
             flex-direction: column;
         }
         
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
             border-color: var(--accent-color);
         }
         
         .project-card h3 {
             margin-top: 0;
-            font-size: 1.4em;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 600;
+            text-wrap: balance;
         }
         
         .project-card h3 a {
@@ -157,7 +199,8 @@
         .project-card p {
             flex-grow: 1; /* Pushes tech-stack to the bottom */
             color: #8b949e;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
+            text-wrap: pretty;
         }
         
         .tech-stack {
@@ -169,11 +212,70 @@
         .tech-tag {
             background-color: rgba(88, 166, 255, 0.1);
             color: var(--accent-color);
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.85em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            line-height: 1rem;
             font-weight: 600;
             border: 1px solid rgba(88, 166, 255, 0.2);
+        }
+
+        .project-meta {
+            margin-left: 8px;
+            color: #8b949e;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 400;
+        }
+
+        .project-summary {
+            flex-grow: 0;
+            margin-bottom: 8px;
+        }
+
+        .project-points {
+            flex-grow: 1;
+            margin: 0 0 24px;
+            padding-left: 24px;
+            color: #8b949e;
+        }
+
+        .project-points li {
+            margin-bottom: 4px;
+        }
+
+        .site-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+            color: #8b949e;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #8b949e;
+            text-decoration: none;
+            transition: color 0.3s var(--ease);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
         }
 
         /* Mobile Responsiveness */
@@ -181,10 +283,11 @@
             .profile-header {
                 flex-direction: column;
                 text-align: center;
-                gap: 15px;
+                gap: 16px;
             }
             .header-text h1 {
-                font-size: 2.2em;
+                font-size: 1.875rem;
+                line-height: 2.25rem;
             }
             .social-links {
                 justify-content: center; /* This centers the icons on mobile */
@@ -192,25 +295,31 @@
             .projects-grid {
                 grid-template-columns: 1fr; 
             }
+            .site-footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
         }
 
         .repo-stats {
             display: flex;
-            gap: 15px;
+            gap: 16px;
             margin-bottom: 12px;
-            font-size: 0.9em;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
             color: #8b949e;
         }
         
         .repo-stats span {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
         
         .repo-stats svg {
             fill: #8b949e;
-            transition: fill 0.2s;
+            transition: fill 0.3s var(--ease);
         }
         
         .project-card:hover .repo-stats svg {
@@ -220,13 +329,14 @@
         .community-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             color: var(--accent-color);
             text-decoration: none;
-            font-size: 0.9em;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
             font-weight: 600;
-            margin-bottom: 15px; /* Spaces it above the tech stack */
-            transition: color 0.2s;
+            margin-bottom: 16px; /* Spaces it above the tech stack */
+            transition: color 0.3s var(--ease);
         }
         
         .community-link:hover {
@@ -237,8 +347,8 @@
         .build-block {
             background-color: #0d1117;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            margin: 0 0 15px;
+            border-radius: 8px;
+            margin: 0 0 16px;
             overflow: hidden;
         }
 
@@ -247,13 +357,14 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 6px 10px 6px 12px;
+            padding: 8px 8px 8px 12px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .build-block-header > span {
             color: #8b949e;
-            font-size: 0.72em;
+            font-size: 0.75rem;
+            line-height: 1rem;
             font-weight: 600;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -262,17 +373,18 @@
         .copy-btn {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             background-color: transparent;
             border: 1px solid var(--border-color);
-            border-radius: 5px;
+            border-radius: 6px;
             color: #8b949e;
             font-family: inherit;
-            font-size: 0.75em;
+            font-size: 0.75rem;
+            line-height: 1rem;
             font-weight: 600;
-            padding: 3px 8px;
+            padding: 4px 8px;
             cursor: pointer;
-            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+            transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
         }
 
         .copy-btn:hover {
@@ -293,16 +405,41 @@
 
         .build-command {
             margin: 0;
-            padding: 10px 12px;
-            font-size: 0.8em;
-            line-height: 1.6;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
         }
 
         .build-command code {
             color: #c9d1d9;
-            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            font-family: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
+        }
+
+        /* Visible keyboard focus for every interactive element */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+
+            .project-card:hover,
+            .social-links a:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -314,6 +451,7 @@
             <div class="header-text">
                 <h1>Muhammad Guntur</h1>
                 <p class="tagline">Android Kernel Developer</p>
+                <p class="positioning">I backport modern Linux kernel features so older Android devices stay fast and current.</p>
                 <div class="social-links">
                     <!-- GitHub -->
                     <a href="https://github.com/re-noroi" target="_blank" aria-label="GitHub">
@@ -346,6 +484,7 @@
             </div>
         </header>
 
+        <main>
         <section id="about">
             <h2>About Me</h2>
             <p>I am a developer who loves taking complex systems apart and making them run efficiently. While my formal academic background is in advanced systems modeling and data analysis, I currently dedicate my time to Linux kernel maintenance and OS integration.</p>
@@ -362,7 +501,7 @@
                 <div class="project-card">
                     <h3>
                         <a href="https://github.com/re-noroi/kernel_sm8250" target="_blank">FakeDreamer Kernel</a> 
-                        <span style="font-size: 0.75em; color: #8b949e; font-weight: normal; margin-left: 8px;">(2025 - Present)</span>
+                        <span class="project-meta">(2025 – Present)</span>
                     </h3>
                     <div class="repo-stats">
                         <span>
@@ -378,11 +517,11 @@
                             <span id="fakedreamer-forks">-</span>
                         </span>
                     </div>
-                    <p style="margin-bottom: 8px; flex-grow: 0;">An actively maintained 4.19 custom kernel for Xiaomi 'kona' hardware (alioth, apollo, munch).</p>
-                    <ul style="color: #8b949e; margin-top: 0; margin-bottom: 20px; padding-left: 20px; flex-grow: 1;">
-                        <li>Syncs backported CPU schedulers directly with mainline Linux.</li>
-                        <li>Maintains universal compatibility across all custom ROMs from Android 11 to 17.</li>
-                        <li>Focuses on long-term stability and system modernization.</li>
+                    <p class="project-summary">A custom Android kernel for Xiaomi alioth, apollo, and munch that keeps working across custom ROMs from Android 11 through Android 17.</p>
+                    <ul class="project-points">
+                        <li>Runs on all three kona devices without a separate build per ROM.</li>
+                        <li>Brings mainline CPU schedulers, including EEVDF, into the 4.19 tree.</li>
+                        <li>Prioritizes long term stability over one off features.</li>
                     </ul>
                     <a href="https://t.me/renoroihub" target="_blank" class="community-link">
                         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -400,7 +539,7 @@
                 <div class="project-card">
                     <h3>
                         <a href="https://github.com/re-noroi/Git-KBuild" target="_blank">Git-KBuild</a> 
-                        <span style="font-size: 0.75em; color: #8b949e; font-weight: normal; margin-left: 8px;">(2025 - Present)</span>
+                        <span class="project-meta">(2025 – Present)</span>
                     </h3>
                     <div class="repo-stats">
                         <span>
@@ -416,7 +555,12 @@
                             <span id="kbuild-forks">-</span>
                         </span>
                     </div>
-                    <p>An automated CI/CD build pipeline utilizing GitHub Actions for compiling custom Android kernels. It utilizes customizable repository branches to streamline the compilation process, manage dependencies, and output flashable AnyKernel3 zips directly from the cloud.</p>
+                    <p class="project-summary">A GitHub Actions pipeline that turns a kernel branch into a flashable zip without a local build machine.</p>
+                    <ul class="project-points">
+                        <li>Compiles the kernel and packages an AnyKernel3 zip entirely in the cloud.</li>
+                        <li>Switches the target repository and branch without editing the workflow.</li>
+                        <li>Removes local toolchain setup from the release process.</li>
+                    </ul>
                     <div class="tech-stack">
                         <span class="tech-tag">GitHub Actions</span>
                         <span class="tech-tag">Bash/Shell</span>
@@ -428,7 +572,7 @@
                 <div class="project-card">
                     <h3>
                         <a href="https://github.com/re-noroi/KernelSU" target="_blank">NoroiSU</a> 
-                        <span style="font-size: 0.75em; color: #8b949e; font-weight: normal; margin-left: 8px;">(2026 - Present)</span>
+                        <span class="project-meta">(2026 – Present)</span>
                     </h3>
                     <div class="repo-stats">
                         <span>
@@ -444,10 +588,11 @@
                             <span id="ksu-forks">-</span>
                         </span>
                     </div>
-                    <p style="margin-bottom: 8px; flex-grow: 0;">A personal KernelSU fork for FakeDreamer Kernel with a kernel manager built in, supporting legacy kernels as well as modern ones.</p>
-                    <ul style="color: #8b949e; margin-top: 0; margin-bottom: 20px; padding-left: 20px; flex-grow: 1;">
-                        <li>Bundles a kernel manager directly into the KernelSU fork.</li>
-                        <li>Works on legacy kernel trees, not just recent ones.</li>
+                    <p class="project-summary">A KernelSU fork that bundles its own kernel manager, so root access works on older kernel trees as well as recent ones.</p>
+                    <ul class="project-points">
+                        <li>Ships the manager inside the fork instead of a separate app.</li>
+                        <li>Supports legacy kernel trees alongside modern ones.</li>
+                        <li>Installs from a single setup script.</li>
                     </ul>
                     <div class="build-block">
                         <div class="build-block-header">
@@ -470,6 +615,15 @@
 
             </div>
         </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; <span id="year">2026</span> Muhammad Guntur</p>
+            <div class="footer-links">
+                <a href="mailto:mochtur@gmail.com">mochtur@gmail.com</a>
+                <a href="https://github.com/re-noroi" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </footer>
     </div>
 
     <script>
@@ -491,6 +645,12 @@
         fetchGitHubStats('kernel_sm8250', 'fakedreamer-stars', 'fakedreamer-forks');
         fetchGitHubStats('Git-KBuild', 'kbuild-stars', 'kbuild-forks');
         fetchGitHubStats('KernelSU', 'ksu-stars', 'ksu-forks');
+
+        // Keep the footer year current
+        const yearElement = document.getElementById('year');
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
 
         // Copy build command buttons
         document.querySelectorAll('.copy-btn').forEach((button) => {
