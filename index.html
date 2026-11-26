@@ -223,6 +223,77 @@
             color: #79c0ff;
             text-decoration: underline;
         }
+
+        .build-block {
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin: 0 0 15px;
+            overflow: hidden;
+        }
+
+        .build-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 10px 6px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .build-block-header > span {
+            color: #8b949e;
+            font-size: 0.72em;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: #8b949e;
+            font-family: inherit;
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 3px 8px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background-color: rgba(88, 166, 255, 0.1);
+        }
+
+        .copy-btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .copy-btn.copied {
+            color: #3fb950;
+            border-color: rgba(63, 185, 80, 0.5);
+        }
+
+        .build-command {
+            margin: 0;
+            padding: 10px 12px;
+            font-size: 0.8em;
+            line-height: 1.6;
+        }
+
+        .build-command code {
+            color: #c9d1d9;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
     </style>
 </head>
 <body>
@@ -344,6 +415,50 @@
                     </div>
                 </div>
 
+                <!-- Project 3: KernelSU Fork -->
+                <div class="project-card">
+                    <h3>
+                        <a href="https://github.com/re-noroi/KernelSU" target="_blank">NoroiSU</a> 
+                        <span style="font-size: 0.75em; color: #8b949e; font-weight: normal; margin-left: 8px;">(2026 - Present)</span>
+                    </h3>
+                    <div class="repo-stats">
+                        <span>
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16">
+                                <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
+                            </svg>
+                            <span id="ksu-stars">-</span>
+                        </span>
+                        <span>
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16">
+                                <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.5a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
+                            </svg>
+                            <span id="ksu-forks">-</span>
+                        </span>
+                    </div>
+                    <p style="margin-bottom: 8px; flex-grow: 0;">A personal KernelSU fork for FakeDreamer Kernel with a kernel manager built in, supporting legacy kernels as well as modern ones.</p>
+                    <ul style="color: #8b949e; margin-top: 0; margin-bottom: 20px; padding-left: 20px; flex-grow: 1;">
+                        <li>Bundles a kernel manager directly into the KernelSU fork.</li>
+                        <li>Works on legacy kernel trees, not just recent ones.</li>
+                    </ul>
+                    <div class="build-block">
+                        <div class="build-block-header">
+                            <span>Build</span>
+                            <button type="button" class="copy-btn" data-copy='curl -LSs "https://raw.githubusercontent.com/re-noroi/KernelSU/xxksu-driver/kernel/setup.sh" | bash -' aria-label="Copy build command">
+                                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M4 1.75A1.75 1.75 0 0 1 5.75 0h5.5A1.75 1.75 0 0 1 13 1.75V2h1.25A1.75 1.75 0 0 1 16 3.75v10.5A1.75 1.75 0 0 1 14.25 16H5.75A1.75 1.75 0 0 1 4 14.25V14H2.75A1.75 1.75 0 0 1 1 12.25V3.75A1.75 1.75 0 0 1 2.75 2H4v-.25Zm1.5 0V14.25a.25.25 0 0 0 .25.25h8.5a.25.25 0 0 0 .25-.25V3.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM2.75 3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25H4v-8.5A1.75 1.75 0 0 1 5.75 2H5.5v-.25a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25Z"></path>
+                                </svg>
+                                <span class="copy-label">Copy</span>
+                            </button>
+                        </div>
+                        <pre class="build-command"><code>curl -LSs "https://raw.githubusercontent.com/re-noroi/KernelSU/xxksu-driver/kernel/setup.sh" | bash -</code></pre>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C</span>
+                        <span class="tech-tag">Linux Kernel</span>
+                        <span class="tech-tag">KernelSU</span>
+                    </div>
+                </div>
+
             </div>
         </section>
     </div>
@@ -363,9 +478,45 @@
             }
         }
 
-        // Trigger the function for both repositories
+        // Trigger the function for all repositories
         fetchGitHubStats('kernel_sm8250', 'fakedreamer-stars', 'fakedreamer-forks');
         fetchGitHubStats('Git-KBuild', 'kbuild-stars', 'kbuild-forks');
+        fetchGitHubStats('KernelSU', 'ksu-stars', 'ksu-forks');
+
+        // Copy build command buttons
+        document.querySelectorAll('.copy-btn').forEach((button) => {
+            button.addEventListener('click', async () => {
+                const text = button.dataset.copy;
+                const label = button.querySelector('.copy-label');
+                const original = label.textContent;
+
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        const area = document.createElement('textarea');
+                        area.value = text;
+                        area.setAttribute('readonly', '');
+                        area.style.position = 'fixed';
+                        area.style.opacity = '0';
+                        document.body.appendChild(area);
+                        area.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(area);
+                    }
+                    button.classList.add('copied');
+                    label.textContent = 'Copied';
+                } catch (error) {
+                    label.textContent = 'Failed';
+                    console.error('Could not copy build command', error);
+                }
+
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    label.textContent = original;
+                }, 1500);
+            });
+        });
     </script>
 </body>
 </html>
